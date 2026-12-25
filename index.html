@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>YKS Deneme Lean Canvas</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--card:light-dark(#fff,#131829);--ink:light-dark(#12162a,#e9ecfb);--soft:light-dark(#555d7c,#a3abcb);--line:light-dark(#c9d2f3,#2b3352);--blue:#1240e0;--link:light-dark(#1240e0,#9db2ff);--hover:light-dark(#eef2ff,#1d2440);--red:light-dark(#b3172b,#ff9aa6);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;border-radius:4px;padding:0 10px;min-height:36px}
+:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+header{background:var(--blue);color:#fff;padding:14px 20px 12px}
+header :focus-visible{outline-color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+h1{font:600 clamp(24px,3.4vw,34px)/1.05 "Space Grotesk",Inter,sans-serif;margin:0 auto 0 0}
+.top button{border:1px solid #ffffff80;font-weight:500}
+.top button:hover,.top button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin-top:8px;font-size:14px}
+.sub>span:first-child{margin-right:auto}
+.sub button{padding:0 6px}.sub button[aria-pressed=true]{background:#ffffff2e}
+i.m{display:inline-block;width:8px;height:8px;margin-right:6px;flex:none}
+.karar{background:currentColor}.dayanak{background:currentColor;transform:rotate(45deg) scale(.85)}.varsayim{border:1.5px solid currentColor;transform:rotate(45deg) scale(.85)}
+#msg{margin:0;padding:10px 20px;background:light-dark(#fff3c4,#3d3410);color:var(--ink)}
+main{padding:12px 16px 40px;container-type:inline-size}
+body.open main{padding-right:396px}body.open header{padding-right:400px}
+.grid{display:grid;gap:8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 10px 8px;display:flex;flex-direction:column}
+section h2{font:600 18px/1.15 "Space Grotesk",Inter,sans-serif;margin:0;display:flex;gap:7px;align-items:baseline}
+h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+h2 button{margin-left:auto}
+section>p{margin:3px 0 8px;color:var(--soft);font-size:13px}
+#deger{background:var(--blue);border-color:var(--blue);color:#fff;--soft:#d5defF;--link:#fff;--hover:#2b55e8;--card:var(--blue);--line:#7c96f5}
+#deger li:first-child textarea{font-size:17px;font-weight:600;line-height:1.3}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;display:grid;grid-template-columns:14px minmax(0,1fr) auto;border-radius:3px;margin-left:calc(var(--d)*14px)}
+li>i.m{margin:8px 0 0 1px}
+li:not(.par)>i.none::before{content:"";display:block;width:5px;height:1.5px;background:var(--soft);margin-top:3px}
+li.par:not(:first-child){margin-top:7px}
+li.par>textarea{font-weight:600}li.par[data-t=""]{grid-template-columns:0 minmax(0,1fr) auto}
+li.act{background:var(--hover)}
+body[data-f=karar] li:not([data-t=karar]),body[data-f=dayanak] li:not([data-t=dayanak]),body[data-f=varsayim] li:not([data-t=varsayim]){opacity:.28}
+li textarea{display:block;width:100%;border:0;background:none;padding:1px 2px;margin:0;resize:none;overflow:hidden;field-sizing:content;font-size:14px;line-height:1.42;outline:0}
+@media(pointer:coarse){li textarea,aside textarea,input,select{font-size:16px!important}}
+.cn{align-self:start;min-height:22px;min-width:22px;padding:0 6px;font-size:13px;font-weight:600;color:var(--card);background:var(--link);border-radius:11px 11px 11px 2px;margin:1px 2px}
+#deger .cn{color:#1240e0}
+#bar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px;padding:4px}
+#bar button,#bar select{min-height:34px;min-width:34px;padding:0 7px;font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:4px}
+#bar select{flex:1 1 104px}#bar button:hover{background:var(--hover)}
+@media(pointer:coarse){#bar button,#bar select{min-height:44px;min-width:44px}}
+.add{align-self:start;color:var(--link);font-size:14px;font-weight:500;padding:0 4px;margin-top:4px}
+.h{color:var(--link);font-size:13px;min-height:24px;padding:0 4px}
+@container(min-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"problem musteri" "deger deger" "cozum metrik" "avantaj kanal" "maliyet gelir"}
+section{grid-area:var(--a)}}
+@container(min-width:1080px){.grid{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"problem problem cozum cozum deger deger avantaj avantaj musteri musteri" "problem problem metrik metrik deger deger kanal kanal musteri musteri" "maliyet maliyet maliyet maliyet maliyet gelir gelir gelir gelir gelir"}}
+aside{position:fixed;inset:0 0 0 auto;width:min(380px,100vw);background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:5}
+@media(max-width:900px){body.open main{padding-right:16px}body.open header{padding-right:20px}aside{box-shadow:0 0 0 100vmax #0006}}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:6px}
+.tabs button{padding:0 9px;min-height:44px}.tabs button[aria-selected=true]{font-weight:600;color:var(--link);box-shadow:inset 0 -2px}
+#x{margin-left:auto}
+#pane{overflow:auto;padding:14px 16px 32px;flex:1}
+#pane h3{font:600 17px/1.25 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
+#pane p{margin:0 0 10px}
+.q{color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:8px;overflow-wrap:anywhere}
+.c{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.c b{font-weight:600}.c time{color:var(--soft);font-size:13px;margin-left:6px}.c p{margin:3px 0 4px!important;white-space:pre-wrap}
+.c.done p{color:var(--soft);text-decoration:line-through}
+.l{color:var(--link);padding:0 8px 0 0;min-height:32px;font-size:14px}
+.f{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:4px;padding:9px;margin:4px 0 8px;display:block}
+.pri{background:var(--blue);color:#fff;font-weight:600;min-height:44px;padding:0 16px}
+del{color:var(--red)}ins{color:var(--link);text-decoration:none;font-weight:500}
+#gir{max-width:400px;margin:clamp(24px,10vh,96px) auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:4px}#gir h2{font:600 24px/1.1 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}#gir p{margin:0 0 14px;color:var(--soft)}#gir #g-hata{color:var(--red);margin:0 0 10px}#gir #g-hata:empty{display:none}#gir .f{font-size:16px;min-height:44px}
+body.dis .top button,body.dis #leg{display:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:4px;padding:8px 14px;z-index:9;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast button{text-decoration:underline;font-weight:600}
+</style></head><body class="dis">
+<header><div class="top"><h1>YKS Deneme Lean Canvas</h1>
+<button id="b-yorum" aria-pressed="false">Yorumlar</button><button id="b-surum" aria-pressed="false">Sürümler</button><button id="b-log" aria-pressed="false">Değişiklikler</button></div>
+<div class="sub"><span id="stat" role="status">Yükleniyor…</span><span id="leg"></span><span id="ben" hidden><b id="benad"></b> <button id="cik">Çıkış</button></span></div></header>
+<p id="msg" hidden></p>
+<form id="gir" hidden><h2>Kanvasa gir</h2><p>Hesap açman gerekmiyor. Adın, yorumlarının ve değişikliklerinin yanında görünür.</p>
+<label for="g-ad">Adın</label><input class="f" id="g-ad" maxlength="40" required autocomplete="nickname">
+<label for="g-sif">Ekip şifresi</label><input class="f" id="g-sif" type="password" required autocomplete="current-password">
+<p id="g-hata" role="alert"></p><button class="pri" id="g-btn">Gir</button></form>
+<main hidden><div class="grid" id="grid"></div></main>
+<aside id="side" hidden aria-label="Yan panel"><div class="tabs" role="tablist"><button role="tab" data-p="yorum">Yorumlar</button><button role="tab" data-p="surum">Sürümler</button><button role="tab" data-p="log">Değişiklikler</button><button id="x" aria-label="Paneli kapat">✕</button></div><div id="pane"></div></aside>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>
+{
+const BOX=[['problem','Problem','Müşterinin en önemli 1-3 sorunu ne? Bugün bunu nasıl çözüyor?'],['musteri','Müşteri segmentleri','Kimin sorunu bu? İlk kimler benimser?'],['deger','Eşsiz değer önerisi','Neden bizi seçsinler? Tek, net bir cümle.'],['cozum','Çözüm','Her sorun için en basit çözüm ne?'],['kanal','Kanallar','Müşteriye nasıl ulaşacağız?'],['gelir','Gelir akışları','Kim, neye, ne kadar ödeyecek?'],['maliyet','Maliyet yapısı','Başlıca harcamalar neler?'],['metrik','Temel metrikler','İşin iyi gittiğini hangi sayılar gösterir?'],['avantaj','Haksız avantaj','Kolayca kopyalanamayan, satın alınamayan ne var?']];
+const TAG={karar:'Ekip kararı',dayanak:'Dayanağı var',varsayim:'Varsayım, test edilmeli'};
+const $=i=>document.getElementById(i), bn=b=>(BOX.find(x=>x[0]===b)||[,b])[1];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const items=new Map(), nodes=new Map(), uls={};
+let coms=[],vers=[],logs=[],db=null,ro=true,ready=false,verReady=false,act=null,panel=null,target=null,draft='',openVer=null,sure=null;
+const oku=k=>{try{return localStorage.getItem(k)||''}catch{return ''}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let nick=oku('kanvas-ad'),dev=oku('kanvas-cihaz');if(!dev){dev=Math.random().toString(36).slice(2,12);yaz('kanvas-cihaz',dev)}
+const uid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const when=t=>new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const who=r=>r.ad||'Ekipten biri';
+const sign=()=>({by:dev,ad:nick,at:Date.now()});
+const list=b=>[...items.values()].filter(x=>x.box===b).sort((a,c)=>a.ord-c.ord||(a.id<c.id?-1:1));
+const sub=(L,i)=>{let n=i+1;while(n<L.length&&L[n].d>L[i].d)n++;return L.slice(i,n)};
+const plain=x=>({box:x.box,ord:x.ord,d:x.d,text:x.text,tag:x.tag||''});
+const full=()=>[...items.values()].filter(x=>x.text.trim()).map(x=>({id:x.id,...plain(x)}));
+
+/* kayıt: her belge için aynı anda tek yazma */
+const busy=new Map(),timers=new Map(),bad=new Map(),hold=new Set();
+const stat=()=>{const n=busy.size+timers.size;$('stat').textContent=bad.size?'Kaydedilemedi, yeniden deneniyor…':n?'Kaydediliyor…':ready?label():'Yükleniyor…'};
+const label=()=>{const v=vers.find(v=>!v.auto);return 'Kaydedildi'+(v?`. Son sürüm: ${v.name}, ${when(v.at)}`:'')};
+function put(path,fn){clearTimeout(timers.get(path));timers.delete(path);
+ const p=(busy.get(path)||Promise.resolve()).then(async()=>{try{const v=fn();if(v===null)await db.del(path);else if(v!==undefined)await db.set(path,v);bad.delete(path)}
+  catch(e){if(e?.code==='23514')say('Bu kayıt çok uzun olduğu için saklanamadı. Metni kısalt.');else if(!bad.size)say('Kaydedilemedi. Bağlantı gelince yeniden denenecek, sayfayı kapatma.');bad.set(path,fn)}})
+ .finally(()=>{if(busy.get(path)===p)busy.delete(path);stat()});
+ busy.set(path,p);stat();return p}
+setInterval(()=>{for(const [k,f] of [...bad])if(!busy.has(k))put(k,f)},8000);
+addEventListener('beforeunload',e=>{flush();if(bad.size||busy.size)e.preventDefault()});
+const saveItem=(id,wait)=>{const x=items.get(id),go=()=>put('items/'+id,()=>{const y=items.get(id);if(!y)return null;if(!y.text.trim()&&y._new)return undefined;y._new=false;return{...plain(y),...sign()}});
+ if(!x)return go();clearTimeout(timers.get('items/'+id));if(wait){timers.set('items/'+id,setTimeout(go,700));stat()}else go()};
+const pend=id=>hold.has(id)||['items/'+id].some(k=>busy.has(k)||timers.has(k)||bad.has(k));
+function log(k,box,a,b){const v={k,box,a:a||'',b:b||'',...sign()};put('log/'+uid(),()=>v)}
+const day=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let dayDone='';
+function daily(){const k=day();if(dayDone===k||!verReady)return;dayDone=k;if(vers.some(v=>v.id==='gun-'+k)||!full().length)return;
+ const v={name:'Günün ilk düzenlemesinden önce',auto:true,items:full(),...sign()};put('versions/gun-'+k,()=>v)}
+
+/* kanvas */
+for(const [i,[b,t,q]] of BOX.entries()){const ul=el('ul');uls[b]=ul;
+ const s=el('section',{id:b},el('h2',{},el('small',{textContent:i+1}),t,el('button',{className:'h',id:'bc-'+b,textContent:'Yorum',ariaLabel:t+' kutusuna yorum yap',onclick:()=>openCom('box:'+b)})),el('p',{textContent:q}),ul,el('button',{className:'add',id:'add-'+b,textContent:'+ Madde ekle',onclick:()=>{const L=list(b),l=L[L.length-1];insert(b,L.length,l?l.d:0,'')}}));
+ s.style.setProperty('--a',b);$('grid').append(s)}
+for(const [k,t] of Object.entries(TAG))$('leg').append(el('button',{ariaPressed:'false',title:'Yalnız bunları vurgula',onclick(){const on=document.body.dataset.f===k;document.body.dataset.f=on?'':k;for(const b of $('leg').children)b.ariaPressed=String(b===this&&!on)}},el('i',{className:'m '+k}),t));
+const fit=t=>{if(CSS.supports('field-sizing','content'))return;t.style.height='0';t.style.height=t.scrollHeight+'px'};
+addEventListener('resize',()=>document.querySelectorAll('li textarea').forEach(fit));
+
+function node(x){let n=nodes.get(x.id);if(n)return n;
+ const t=el('textarea',{rows:1,maxLength:2000,id:'t-'+x.id});
+ n=el('li',{},el('i',{className:'m'}),t,el('button',{className:'cn',hidden:true,onclick:()=>openCom(x.id)}));
+ let was='';
+ t.onfocus=()=>{was=items.get(x.id)?.text||'';activate(x.id)};
+ t.oninput=()=>{const y=items.get(x.id);if(!y)return;daily();
+  if(t.value.includes('\n'))return split(y,t);
+  y.text=t.value;fit(t);saveItem(x.id,true)};
+ t.onblur=()=>{const y=items.get(x.id);if(!y)return;
+  if(!y.text.trim()){if(ro)return;const saved=!y._new;items.delete(x.id);draw(y.box);if(saved){saveItem(x.id);if(was)log('sil',y.box,was)}return}
+  if(y.text!==was){if(timers.has('items/'+x.id))saveItem(x.id);log(was?'duzenle':'ekle',y.box,was,y.text);was=y.text}};
+ t.onkeydown=e=>keys(e,x.id,t);
+ nodes.set(x.id,n);return n}
+function split(y,t){const lines=t.value.split('\n'),typed=lines.length===2;let end=t.selectionStart;
+ const base=y.d;y.text=lines.shift().trim();t.value=y.text;fit(t);saveItem(y.id);
+ const L=list(y.box);let at=L.indexOf(y)+1,last=y;const kid=L[at]&&L[at].d>y.d&&typed;
+ const keep=typed?lines:lines.filter(s=>s.trim());const ords=gap(L,at,keep.length);
+ keep.forEach((s,i)=>{const ind=typed?0:Math.floor((s.match(/^[\t ]*/)[0].replace(/\t/g,'  ').length)/2);
+  const z={id:uid(),box:y.box,ord:ords[i],d:Math.min(2,base+ind+(kid?1:0)),text:s.trim().replace(/^[-*•]\s+/,''),tag:typed&&!kid?y.tag:'',_new:true};
+  items.set(z.id,z);last=z;if(z.text)saveItem(z.id)});
+ draw(y.box);focus(last.id,typed?0:last.text.length)}
+function gap(L,at,n){let lo=L[at-1]?.ord,hi=L[at]?.ord;if(lo==null&&hi==null)lo=0;if(lo==null)lo=hi-n-1;if(hi==null)hi=lo+n+1;
+ if(hi-lo<1e-7){L.forEach((x,i)=>{x.ord=i+1;saveItem(x.id)});lo=L[at-1]?.ord??0;hi=L[at]?.ord??lo+n+1}
+ return Array.from({length:n},(_,i)=>lo+(hi-lo)*(i+1)/(n+1))}
+function insert(b,at,d,text){if(ro)return;daily();const L=list(b),x={id:uid(),box:b,ord:gap(L,at,1)[0],d,text,tag:'',_new:true};items.set(x.id,x);draw(b);focus(x.id,0)}
+const focus=(id,pos)=>{const t=nodes.get(id)?.querySelector('textarea');if(t){t.focus();if(pos!=null)t.setSelectionRange(pos,pos)}};
+function shift(id,by){const x=items.get(id),L=list(x.box),i=L.indexOf(x),nd=x.d+by;if(nd<0||nd>2||(by>0&&(!i||nd>L[i-1].d+1)))return;
+ daily();for(const y of sub(L,i)){y.d=Math.max(0,Math.min(2,y.d+by));saveItem(y.id)}draw(x.box)}
+function move(id,dir){const x=items.get(id),L=list(x.box),i=L.indexOf(x),S=sub(L,i);let at;
+ if(dir<0){let j=i-1;while(j>=0&&L[j].d>x.d)j--;if(j<0||L[j].d<x.d)return;at=j}
+ else{const j=i+S.length;if(j>=L.length||L[j].d<x.d)return;at=j+sub(L,j).length}
+ daily();const R=L.filter(y=>!S.includes(y)),o=gap(R,dir<0?at:at-S.length,S.length);S.forEach((y,k)=>{y.ord=o[k];saveItem(y.id)});draw(x.box);log('sira',x.box,'',x.text)}
+function toBox(id,b){const x=items.get(id),from=x.box;if(b===from)return;daily();const L=list(from),S=sub(L,L.indexOf(x)),T=list(b),o=gap(T,T.length,S.length),dd=x.d;
+ S.forEach((y,k)=>{y.box=b;y.ord=o[k];y.d-=dd;saveItem(y.id)});draw(from);draw(b);log('tasi',b,bn(from),x.text);focus(id)}
+function remove(id){const x=items.get(id);if(!x)return;daily();const L=list(x.box),S=sub(L,L.indexOf(x)).map(y=>({...y}));
+ bar.remove();act=null;for(const y of S){items.delete(y.id);saveItem(y.id)}draw(x.box);if(x.text)log('sil',x.box,S.map(y=>y.text).join(' / '));
+ say(S.length>1?`Madde ve ${S.length-1} alt maddesi silindi.`:'Madde silindi.','Geri al',()=>{for(const y of S){items.set(y.id,y);saveItem(y.id)}draw(x.box);log('geri',x.box,'',x.text)})}
+function keys(e,id,t){const x=items.get(id);if(ro||!x||e.isComposing)return;const L=list(x.box),i=L.indexOf(x);
+ if(e.key==='Tab'&&(t.value||x._new)){const k=x.d;shift(id,e.shiftKey?-1:1);if(x.d!==k)e.preventDefault()}
+ else if(e.key==='Enter'&&!t.value&&x.d){e.preventDefault();shift(id,-1)}
+ else if(e.key==='Enter'&&!t.value)e.preventDefault();
+ else if(e.key==='Backspace'&&!t.value){e.preventDefault();const p=L[i-1]||L[i+1];if(p)focus(p.id,L[i-1]?p.text.length:0);else t.blur()}
+ else if(e.altKey&&/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();move(id,e.key==='ArrowUp'?-1:1)}
+ else if(e.key==='ArrowUp'&&!t.selectionStart&&L[i-1]){e.preventDefault();focus(L[i-1].id)}
+ else if(e.key==='ArrowDown'&&t.selectionEnd===t.value.length&&L[i+1]){e.preventDefault();focus(L[i+1].id)}
+ else if(e.key==='Escape')t.blur(),activate(null)}
+const bar=el('div',{id:'bar',role:'toolbar',ariaLabel:'Madde araçları'});
+const btn=(t,l,f)=>el('button',{textContent:t,title:l,ariaLabel:l,onmousedown:e=>e.preventDefault(),onclick:f});
+const selT=el('select',{ariaLabel:'Maddenin türü',onchange(){const x=items.get(act);daily();x.tag=this.value;saveItem(act);draw(x.box)}},new Option('Türü yok',''),...Object.entries(TAG).map(([k,v])=>new Option(v,k)));
+const selB=el('select',{ariaLabel:'Başka kutuya taşı',onchange(){const id=act;toBox(id,this.value)}},...BOX.map(b=>new Option(b[1],b[0])));
+bar.append(btn('←','Bir düzey dışarı (Shift+Tab)',()=>shift(act,-1)),btn('→','Alt madde yap (Tab)',()=>shift(act,1)),btn('↑','Yukarı taşı (Alt+↑)',()=>move(act,-1)),btn('↓','Aşağı taşı (Alt+↓)',()=>move(act,1)),btn('Yorum','Yorum yap',()=>openCom(act)),btn('Sil','Maddeyi sil',()=>remove(act)),selT,selB);
+function activate(id){act=id;document.querySelectorAll('li.act').forEach(n=>n.classList.remove('act'));bar.remove();if(!id||ro)return;const x=items.get(id),n=nodes.get(id);if(!x||!n)return;n.classList.add('act');n.append(bar);selT.value=x.tag||'';selB.value=x.box}
+document.addEventListener('pointerdown',e=>{if(act&&!e.target.closest('li.act')&&!e.target.closest('aside'))activate(null)});
+function draw(b){const ul=uls[b],L=list(b),want=L.map(x=>x.id),foc=document.activeElement;
+ for(const n of [...ul.children])if(!want.includes(n.dataset.id)&&!(items.get(n.dataset.id)))n.remove(),nodes.delete(n.dataset.id);
+ L.forEach((x,i)=>{const n=node(x),t=n.querySelector('textarea');n.dataset.id=x.id;n.dataset.t=x.tag||'';n.style.setProperty('--d',x.d);n.classList.toggle('par',!!(L[i+1]&&L[i+1].d>x.d)||(!x.d&&!x.tag&&L.some(y=>y.d)));n.firstChild.className='m '+(x.tag||'none');
+  t.readOnly=ro;t.ariaLabel=bn(b)+' maddesi';if(t!==foc&&t.value!==x.text)t.value=x.text;
+  const c=coms.filter(c=>c.t===x.id&&!c.done).length,cb=n.querySelector('.cn');cb.hidden=!c;cb.textContent=c;cb.ariaLabel=c+' yorum'});
+ if([...ul.children].map(n=>n.dataset.id).join()!==want.join()){const f=L.findIndex(x=>nodes.get(x.id).contains(foc)&&nodes.get(x.id).parentNode===ul);
+  L.forEach((x,i)=>{const n=nodes.get(x.id);if(f>=0&&i<f)ul.insertBefore(n,nodes.get(L[f].id));else if(i!==f)ul.append(n)})}
+ L.forEach(x=>fit(nodes.get(x.id).querySelector('textarea')));
+ const c=coms.filter(c=>c.t==='box:'+b&&!c.done).length;$('bc-'+b).textContent=c?`${c} yorum`:'Yorum'}
+const drawAll=()=>BOX.forEach(b=>draw(b[0]));
+function roUI(){document.querySelectorAll('.add').forEach(b=>b.hidden=ro);if(ro)activate(null);drawAll()}
+
+/* yan panel */
+function show(p){panel=p;$('side').hidden=!p;document.body.classList.toggle('open',!!p);for(const b of ['yorum','surum','log'])$('b-'+b).ariaPressed=String(b===p);document.querySelectorAll('.tabs [data-p]').forEach(b=>b.ariaSelected=String(b.dataset.p===p));pane()}
+function openCom(t){target=t;draft='';show('yorum');$('yeni')?.focus()}
+for(const b of ['yorum','surum','log'])$('b-'+b).onclick=()=>{target=null;openVer=null;show(panel===b?null:b)};
+document.querySelectorAll('.tabs [data-p]').forEach(b=>b.onclick=()=>{target=null;openVer=null;show(b.dataset.p)});$('x').onclick=()=>show(null);
+const head=t=>{const b=t.startsWith('box:')?t.slice(4):items.get(t)?.box;return t.startsWith('box:')?bn(b)+' kutusu':b?bn(b)+': '+items.get(t).text:null};
+function com(c,quote){return el('div',{className:'c'+(c.done?' done':'')},quote&&el('button',{className:'l',textContent:(head(c.t)||'Silinen madde: '+(c.q||'')).slice(0,90),onclick:()=>{target=c.t;pane();const n=nodes.get(c.t)||(c.t.startsWith('box:')&&$(c.t.slice(4)));n&&n.scrollIntoView({block:'center'})}}),quote&&el('br'),el('b',{textContent:who(c)}),el('time',{textContent:when(c.at)}),el('p',{textContent:c.text}),
+ !ro&&el('button',{className:'l',textContent:c.done?'Yeniden aç':'Çözüldü',onclick:()=>{const {id,...v}=c;put('comments/'+id,()=>({...v,done:!c.done}))}}),
+ !ro&&(c.by===dev)&&el('button',{className:'l',textContent:'Sil',onclick:()=>put('comments/'+c.id,()=>null)}))}
+function pane(){const P=$('pane');if(!panel)return;const f=document.activeElement?.id,sel=f==='yeni'?$('yeni').selectionStart:0,top=P.scrollTop;P.replaceChildren(...({yorum:pCom,surum:pVer,log:pLog})[panel]().filter(Boolean));P.scrollTop=top;if(['yeni','vad'].includes(f)&&$(f)){$(f).focus();if(f==='yeni')$(f).setSelectionRange(sel,sel)}}
+function pCom(){if(target){const mine=coms.filter(c=>c.t===target);
+  return[el('button',{className:'l',textContent:'← Bütün yorumlar',onclick:()=>{target=null;pane()}}),el('p',{className:'q',textContent:head(target)||'Bu madde silinmiş.'}),...mine.map(c=>com(c)),
+   !ro&&el('textarea',{className:'f',id:'yeni',rows:3,maxLength:4000,placeholder:'Yorumunu yaz',ariaLabel:'Yorumunu yaz',value:draft,oninput(){draft=this.value},onkeydown(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send()}}),!ro&&el('button',{className:'pri',textContent:'Yorumu gönder',onclick:send})]}
+ const o=coms.filter(c=>!c.done),d=coms.filter(c=>c.done);
+ return[el('h3',{textContent:o.length?`${o.length} açık yorum`:'Açık yorum yok'}),!o.length&&el('p',{textContent:'Bir maddeye tıklayıp “Yorum”u seçerek ya da kutu başlığındaki “Yorum”la başlayabilirsin.'}),...o.map(c=>com(c,true)),d.length&&el('details',{},el('summary',{textContent:`Çözülenler (${d.length})`}),...d.map(c=>com(c,true)))]}
+function send(){const s=draft.trim();if(!s)return;const v={t:target,q:(items.get(target)?.text||'').slice(0,200),text:s,done:false,...sign()};draft='';put('comments/'+uid(),()=>v);pane()}
+function diff(v){const now=new Map(full().map(x=>[x.id,x])),old=new Map(v.items.map(x=>[x.id,x])),R=[];
+ for(const x of now.values()){const o=old.get(x.id);if(!o)R.push([x.box,'',x.text]);else if(o.text!==x.text)R.push([x.box,o.text,x.text]);else if(o.box!==x.box)R.push([x.box,'',`${x.text} (${bn(o.box)} kutusundan taşındı)`]);else if((o.tag||'')!==(x.tag||'')||o.d!==x.d||o.ord!==x.ord)R.push([x.box,null,x.text])}
+ for(const o of old.values())if(!now.has(o.id))R.push([o.box,o.text,'']);return R}
+const line=([b,a,c])=>el('div',{className:'c'},el('b',{textContent:bn(b)}),el('p',{},a?el('del',{textContent:a}):'',a&&c?el('br'):'',c?el('ins',{textContent:c}):'',a===null?' (yeri ya da türü değişti)':''));
+function pVer(){const v=openVer&&vers.find(x=>x.id===openVer);
+ if(v){const D=diff(v);return[el('button',{className:'l',textContent:'← Bütün sürümler',onclick:()=>{openVer=null;pane()}}),el('h3',{textContent:v.name}),el('p',{textContent:`${who(v)}, ${when(v.at)}. ${D.length?`Bu sürümden bugüne ${D.length} fark var. Üstü çizili olan eski hali.`:'Kanvas bu sürümle aynı.'}`}),
+  D.length&&!ro&&el('button',{className:'pri',textContent:sure===v.id?'Evet, bu sürüme dön':'Bu sürüme dön',onclick:()=>{if(sure!==v.id){sure=v.id;pane()}else restore(v)}}),sure===v.id&&el('p',{textContent:'Şimdiki hali önce ayrı bir sürüm olarak kaydedilir.'}),...D.map(line)]}
+ return[!ro&&el('label',{},'Şimdiki hali sürüm olarak kaydet',el('input',{className:'f',id:'vad',maxLength:80,placeholder:'Örneğin: Koç görüşmelerinden sonra'})),!ro&&el('button',{className:'pri',textContent:'Sürümü kaydet',onclick:()=>{const n=$('vad').value.trim()||'Adsız sürüm';$('vad').value='';snap(n);say('Sürüm kaydedildi.')}}),
+  ...vers.map(x=>el('div',{className:'c'},el('b',{textContent:x.name}),el('p',{textContent:`${x.auto?'Otomatik':who(x)}, ${when(x.at)}`}),el('button',{className:'l',textContent:'Farkları gör ve geri dön',onclick:()=>{openVer=x.id;sure=null;pane()}}))),
+  el('p',{},el('br'),el('button',{className:'l',textContent:'Kanvası metin olarak kopyala',onclick:async()=>{const s=BOX.map(([b,t],i)=>`## ${i+1}. ${t}\n`+list(b).map(x=>'  '.repeat(x.d)+'- '+x.text+(x.tag?` (${TAG[x.tag]})`:'')).join('\n')).join('\n\n');try{await navigator.clipboard.writeText(s);say('Kopyalandı.')}catch{say('Tarayıcı kopyalamaya izin vermedi.')}}}))]}
+const snap=(name,auto=false)=>{const v={name,auto,items:full(),...sign()};return put('versions/'+uid(),()=>v)};
+async function restore(v){sure=null;await snap(`“${v.name}” sürümüne dönmeden önce`,true);if(bad.size)return;const old=new Map(v.items.map(x=>[x.id,x])),now=new Map(full().map(x=>[x.id,JSON.stringify(x)]));
+ activate(null);const ids=[];for(const id of [...items.keys()])if(!old.has(id)){items.delete(id);ids.push(id);hold.add(id)}
+ for(const x of old.values())if(now.get(x.id)!==JSON.stringify({id:x.id,...plain(x)})){items.set(x.id,{id:x.id,...plain(x)});ids.push(x.id);hold.add(x.id)}
+ drawAll();for(const id of ids)await put('items/'+id,()=>{const y=items.get(id);return y?{...plain(y),...sign()}:null}).then(()=>hold.delete(id));
+ log('surum','','',v.name);if(!bad.size)say(`“${v.name}” sürümüne dönüldü.`);pane()}
+const VERB={ekle:'ekledi',duzenle:'düzenledi',sil:'sildi',sira:'sırasını değiştirdi',tasi:'kutusuna taşıdı',geri:'geri getirdi',surum:'eski sürüme döndü'};
+function pLog(){return[el('h3',{textContent:'Son değişiklikler'}),!logs.length&&el('p',{textContent:'Henüz değişiklik yok. Kim neyi ne zaman değiştirdi, burada görünecek.'}),...logs.map(r=>el('div',{className:'c'},el('b',{textContent:who(r)}),` ${r.box?bn(r.box)+': ':''}${VERB[r.k]||''}`,el('time',{textContent:when(r.at)}),el('p',{},r.a&&r.k!=='tasi'?el('del',{textContent:r.a}):'',r.a&&r.b&&r.k!=='tasi'?el('br'):'',r.b?el('ins',{textContent:r.b}):'')))]}
+let tt;function say(m,b,f){clearTimeout(tt);const T=$('toast');T.replaceChildren(m,...(b?[el('button',{textContent:b,onclick:()=>{T.hidden=true;f()}})]:[]));T.hidden=false;tt=setTimeout(()=>T.hidden=true,b?9000:4500)}
+const note=m=>{$('msg').hidden=!m;$('msg').textContent=m||''};
+const flush=()=>{for(const k of [...timers.keys()])saveItem(k.slice(6))};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>document.hidden&&flush());
+
+/* veri: Supabase'deki tek tablo. Yetkiyi sayfa değil, veritabanındaki kurallar denetler. */
+function store(sb){const T='kanvas',C={items:new Map(),comments:new Map(),versions:new Map(),log:new Map()},L={};let gen=0,loading=false;
+ const at=(a,b)=>a.at-b.at,out=t=>L[t]?.([...C[t]].map(([id,v])=>({...v,id})));
+ const cut=p=>{const i=p.indexOf('/');return[p.slice(0,i),p.slice(i+1)]},ok=r=>{if(r.error)throw r.error;return r.data};
+ async function load(){if(loading)return;loading=true;try{for(let k=0;k<4;k++){const g=gen,R=await Promise.all(Object.keys(C).map(t=>sb.from(T).select('id,veri').eq('tur',t).order('zaman',{ascending:false}).limit(t==='log'?300:1000).then(ok)));
+   if(g!==gen||busy.size)if(k<3){await new Promise(r=>setTimeout(r,400));continue}else return;
+   Object.keys(C).forEach((t,i)=>{C[t]=new Map(R[i].map(x=>[x.id,x.veri]))});for(const t in C)out(t);note('');return}}
+  catch(e){note('Kanvasa ulaşılamıyor. Bağlantını kontrol et, sayfa denemeyi sürdürüyor.')}finally{loading=false}}
+ return{L,load,at,
+  async set(p,v){const [tur,id]=cut(p),once=tur==='versions'||tur==='log';ok(await sb.from(T).upsert({tur,id,veri:v},{onConflict:'tur,id',ignoreDuplicates:once}));gen++;if(!(once&&C[tur].has(id)))C[tur].set(id,v);out(tur)},
+  async del(p){const [tur,id]=cut(p);ok(await sb.from(T).delete().eq('tur',tur).eq('id',id));gen++;C[tur].delete(id);out(tur)},
+  live(){const ch=sb.channel('kanvas').on('postgres_changes',{event:'*',schema:'public',table:T},e=>{const r=e.eventType==='DELETE'?e.old:e.new;if(!C[r?.tur])return;gen++;if(e.eventType==='DELETE')C[r.tur].delete(r.id);else if(r.veri)C[r.tur].set(r.id,r.veri);else return load();out(r.tur)}).subscribe(s=>{if(s==='SUBSCRIBED')load()});
+   const iv=setInterval(()=>{if(!document.hidden)load()},45000),vis=()=>{if(!document.hidden)load()};document.addEventListener('visibilitychange',vis);
+   return()=>{clearInterval(iv);document.removeEventListener('visibilitychange',vis);sb.removeChannel(ch)}}}}
+let stop=null;
+function open(sb){if(stop)return;$('gir').hidden=true;document.querySelector('main').hidden=false;document.body.classList.remove('dis');$('ben').hidden=false;$('benad').textContent=nick;roUI();db=store(sb);
+ db.L.items=R=>{const seen=new Set();for(const v of R){seen.add(v.id);if(pend(v.id))continue;const o=items.get(v.id),foc=document.activeElement?.id==='t-'+v.id;if(!uls[v.box])continue;
+   items.set(v.id,{id:v.id,box:v.box,ord:+v.ord||0,d:Math.max(0,Math.min(2,v.d|0)),tag:v.tag in TAG?v.tag:'',text:foc&&o?o.text:String(v.text??'')})}
+  for(const [id,x] of items)if(!seen.has(id)&&!pend(id)&&!x._new)items.delete(id);
+  if(!ready){ready=true;ro=false;roUI()}drawAll();stat();if(panel==='surum'&&document.activeElement?.id!=='vad')pane()};
+ db.L.comments=R=>{coms=R.sort(db.at);const n=coms.filter(c=>!c.done).length;$('b-yorum').textContent=n?`Yorumlar (${n})`:'Yorumlar';drawAll();if(panel==='yorum')pane()};
+ db.L.versions=R=>{vers=R.sort((a,b)=>b.at-a.at);verReady=true;stat();if(panel==='surum'&&document.activeElement?.id!=='vad')pane()};
+ db.L.log=R=>{logs=R.sort((a,b)=>b.at-a.at).slice(0,300);if(panel==='log')pane()};
+ db.load();stop=db.live()}
+async function start(){const c=window.KANVAS||{};
+ if(!/^https:/.test(c.url||'')||!c.anahtar){$('stat').textContent='Kurulum bekliyor';return note('config.js henüz doldurulmamış. Supabase adresini ve publishable anahtarını oraya yaz.')}
+ const sb=supabase.createClient(c.url,c.anahtar);
+ const login=()=>{$('stat').textContent='';$('gir').hidden=false;$('g-ad').value=nick;$(nick?'g-sif':'g-ad').focus()};
+ $('gir').onsubmit=async e=>{e.preventDefault();const b=$('g-btn');b.disabled=true;$('g-hata').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:c.eposta,password:$('g-sif').value}).catch(error=>({error}));b.disabled=false;
+  if(error)return $('g-hata').textContent=error.status===400?'Şifre yanlış.':error.status===429?'Çok fazla deneme oldu. Birkaç dakika sonra yeniden dene.':'Bağlanılamadı. Kanvas uzun süre kullanılmadıysa Supabase projesi duraklatılmış olabilir.';
+  nick=$('g-ad').value.trim();yaz('kanvas-ad',nick);$('g-sif').value='';open(sb)};
+ $('cik').onclick=async()=>{flush();await Promise.all(busy.values());await sb.auth.signOut({scope:'local'});location.reload()};
+ sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&stop)location.reload()});
+ const {data}=await sb.auth.getSession();if(data?.session&&nick)open(sb);else login()}
+start();
+}
+</script></body></html>
